@@ -1,15 +1,14 @@
 """Streamlit dashboard for apartment price prediction."""
 
 import json
-import os
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
+import streamlit as st
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.preprocessing import StandardScaler
-import streamlit as st
-import joblib
 
 # ---------------------------------------------------------------------------
 # Custom transformer required by the pickled pipeline
