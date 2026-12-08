@@ -1,0 +1,35 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Streamlit (secrets only)
+.streamlit/secrets.toml
+
+# Data (large files)
+data/raw/
+data/processed/
+!data/unique_values.json
+
+# CatBoost internals
+catboost_info/
+
+# Notebooks
+notebooks/
+
+# OS
+.DS_Store
+Thumbs.db
