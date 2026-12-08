@@ -6,8 +6,42 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.preprocessing import StandardScaler
 import streamlit as st
 import joblib
+
+# ---------------------------------------------------------------------------
+# Custom transformer required by the pickled pipeline
+# ---------------------------------------------------------------------------
+class NumericScaler(BaseEstimator, TransformerMixin):
+    """Scales only numeric features, passes categorical ones through."""
+
+    def __init__(self, numeric_features=None):
+        self.numeric_features = numeric_features
+        self.scaler = StandardScaler()
+
+    def fit(self, X, y=None):
+        if isinstance(X, pd.DataFrame):
+            self.scaler.fit(X[self.numeric_features])
+        else:
+            self.scaler.fit(X[:, : len(self.numeric_features)])
+        return self
+
+    def transform(self, X, y=None):
+        if isinstance(X, pd.DataFrame):
+            X_scaled = X.copy()
+            X_scaled[self.numeric_features] = self.scaler.transform(
+                X[self.numeric_features]
+            )
+            return X_scaled
+        else:
+            X_new = X.copy()
+            X_new[:, : len(self.numeric_features)] = self.scaler.transform(
+                X[:, : len(self.numeric_features)]
+            )
+            return X_new
+
 
 # ---------------------------------------------------------------------------
 # Paths
